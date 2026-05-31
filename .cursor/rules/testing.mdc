@@ -1,0 +1,13 @@
+---
+description: Vitest unit and integration testing conventions
+alwaysApply: true
+---
+
+# Testing
+
+- Use Vitest + Supertest + mongodb-memory-server for API tests.
+- Clear collections between tests; no shared mutable state across tests.
+- Integration tests hit real Express routes via exported `app` (no listen).
+- Unit tests target services; mock repositories only when isolating pure logic.
+- Test env: low bcrypt rounds, dedicated JWT secret, small `MAX_DOCUMENT_BYTES` for limit cases.
+- Run `npm run verify` (lint, build, test) before considering work complete.

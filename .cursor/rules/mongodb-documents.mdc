@@ -1,0 +1,13 @@
+---
+description: MongoDB schemas, document size limits, and per-user ownership
+alwaysApply: true
+---
+
+# MongoDB and Documents
+
+- Every document has `userId` referencing the owner; all queries filter by authenticated user.
+- Store HTML in `contentHtml`; track `contentByteLength` with `Buffer.byteLength(utf8)`.
+- Enforce `MAX_DOCUMENT_BYTES` on create/update; return `DOCUMENT_TOO_LARGE` (413).
+- MongoDB BSON limit is 16MB; stay under env cap (default 10MB) for headroom.
+- Indexes: `{ userId: 1, updatedAt: -1 }`, compound ownership on reads/updates.
+- Phase 2: GridFS for extracted base64 images (not v1).

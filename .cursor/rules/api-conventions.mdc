@@ -1,0 +1,14 @@
+---
+description: REST API versioning, naming, and response conventions
+alwaysApply: true
+---
+
+# API Conventions
+
+- Base path: `/api/v1`.
+- Success: `{ success: true, data: ... }` or `{ success: true }` for 204.
+- Errors: `{ success: false, error: { code, message } }` via centralized error middleware.
+- Validate request bodies with Zod in `dto/` schemas + `validate` middleware.
+- Document ownership failures return **404** (do not leak existence to other users).
+- List documents returns metadata only (no `contentHtml`).
+- Use `http-status-codes` constants, not magic numbers in services.

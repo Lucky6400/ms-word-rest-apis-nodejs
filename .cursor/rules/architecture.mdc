@@ -1,0 +1,13 @@
+---
+description: Layered modular monolith architecture and dependency rules
+alwaysApply: true
+---
+
+# Architecture
+
+- Use feature modules under `src/modules/{auth,documents}/` with layers: `presentation`, `application`, `domain`, `infrastructure`, `dto`.
+- Routes/controllers handle HTTP only; business logic lives in services.
+- Repositories encapsulate Mongoose; services depend on repository interfaces, not models directly in controllers.
+- Wire dependencies in `src/bootstrap/container.ts` (manual DI).
+- Shared cross-cutting code: `src/shared/`, `src/core/`, `src/infrastructure/`.
+- Do not import presentation layer from application or infrastructure inward from domain incorrectly.

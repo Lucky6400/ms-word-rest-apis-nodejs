@@ -1,0 +1,12 @@
+---
+description: OOP patterns and dependency injection conventions
+alwaysApply: true
+---
+
+# OOP and DI
+
+- Services are classes with constructor-injected dependencies (interfaces).
+- Controllers are thin: parse request, call service, map to HTTP response.
+- Repositories implement domain interfaces (`IUserRepository`, `IDocumentRepository`).
+- Use `BaseService` only when shared behavior exists; do not over-abstract.
+- No static singletons for business services; container creates instances once at bootstrap.

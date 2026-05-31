@@ -1,0 +1,13 @@
+---
+description: JWT Bearer auth, password handling, and security practices
+alwaysApply: true
+---
+
+# Auth and Security
+
+- Bearer JWT in `Authorization` header; no httpOnly cookies in v1.
+- JWT payload: `{ sub, email, tokenVersion }`; validate `tokenVersion` against DB on each protected request.
+- Signout increments `tokenVersion` to invalidate existing tokens server-side.
+- Hash passwords with bcrypt; never log passwords, tokens, or `JWT_SECRET`.
+- Exclude `passwordHash` from API responses (`select: false` + DTO mapping).
+- Rate-limit `/api/v1/auth/*`; use helmet and CORS with `FRONTEND_URL`.

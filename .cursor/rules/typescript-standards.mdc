@@ -1,0 +1,15 @@
+---
+description: TypeScript strict typing and code quality standards
+alwaysApply: true
+---
+
+# TypeScript Standards
+
+- Enable strict mode; avoid `any` and `@ts-ignore`.
+- Explicit return types on public service and controller methods.
+- Use `unknown` + narrowing instead of `any` for external data before validation.
+- Prefer interfaces for contracts (`IUserRepository`) and classes for implementations.
+- Use ESM (`import`/`export`); project uses `"type": "module"`.
+- Use path alias `@/` for imports under `src/` (e.g. `@/config/env.js`), not deep relative paths like `../../../`.
+- Map Mongoose documents to DTOs before sending HTTP responses.
+- Never use `any`; enable `noImplicitAny` and `@typescript-eslint/no-explicit-any`.
